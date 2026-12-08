@@ -1,0 +1,853 @@
+# tran-dien-bien-phu
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Điện Biên Phủ 1954 | Dấu ấn lịch sử</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  --dark: #241713;
+  --brown: #48251e;
+  --red: #9f3026;
+  --orange: #d66b32;
+  --gold: #e7ad68;
+  --cream: #f4e8d5;
+  --muted: #c9b39b;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 80% 10%, #70372b55, transparent 35%),
+    var(--dark);
+  overflow: hidden;
+}
+
+button { font: inherit; }
+
+.presentation {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress {
+  position: absolute;
+  top: 0; left: 0;
+  height: 4px;
+  width: 0;
+  background: var(--gold);
+  z-index: 20;
+  transition: width .4s;
+}
+
+.topbar {
+  position: absolute;
+  top: 18px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.brand { color: var(--gold); font-weight: 800; }
+
+.slides {
+  height: 100%;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 85px 9% 95px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(45px);
+  transition: .55s ease;
+  overflow-y: auto;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 1.08;
+  margin: 0 0 24px;
+}
+
+h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  margin: 0 0 24px;
+}
+
+h3 { color: var(--gold); }
+
+p {
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 850px;
+}
+
+.highlight { color: var(--gold); }
+
+.hero {
+  background:
+    linear-gradient(90deg, #21130ef2 0%, #351c17df 52%, #351c1780 100%),
+    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80') center/cover;
+}
+
+.hero::after {
+  content: "1954";
+  position: absolute;
+  right: 6%;
+  bottom: 12%;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(100px, 20vw, 250px);
+  color: #ffffff0a;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.subtitle {
+  font-size: 17px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.hero-line {
+  width: 100px;
+  height: 4px;
+  background: var(--orange);
+  margin: 28px 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 9px 15px;
+  border: 1px solid #e7ad6866;
+  border-radius: 30px;
+  color: var(--gold);
+  font-size: 12px;
+  margin: 5px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 15px;
+}
+
+.card {
+  background: linear-gradient(135deg, #573027aa, #382019aa);
+  border: 1px solid #e7ad6833;
+  border-radius: 18px;
+  padding: 22px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  background: #613327;
+}
+
+.card p { margin-bottom: 0; }
+.card h3 { margin-top: 0; }
+
+.number {
+  color: var(--orange);
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.quote {
+  border-left: 4px solid var(--orange);
+  padding: 18px 25px;
+  background: #ffffff08;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  line-height: 1.6;
+  margin: 20px 0;
+  color: var(--cream);
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.time-btn {
+  padding: 17px 10px;
+  border-radius: 12px;
+  border: 1px solid #e7ad6855;
+  background: #45251e;
+  color: var(--cream);
+  cursor: pointer;
+  transition: .25s;
+}
+
+.time-btn:hover, .time-btn.selected {
+  background: var(--red);
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.timeline-content {
+  min-height: 140px;
+  padding: 22px;
+  border-radius: 15px;
+  background: #ffffff0c;
+  border: 1px solid #e7ad6844;
+}
+
+.person {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.person-icon {
+  height: 190px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #a33b27, #4a211a);
+  display: grid;
+  place-items: center;
+  font-size: 75px;
+  border: 1px solid var(--gold);
+}
+
+.video-box {
+  border: 1px dashed var(--gold);
+  border-radius: 18px;
+  padding: 30px;
+  background: #ffffff08;
+  text-align: center;
+}
+
+.video-box a {
+  display: inline-block;
+  color: var(--gold);
+  margin-top: 12px;
+}
+
+.quiz-question {
+  background: #ffffff0a;
+  border: 1px solid #e7ad6844;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 14px 0;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px 15px;
+  margin-top: 9px;
+  border-radius: 10px;
+  border: 1px solid #e7ad6844;
+  background: #45251e;
+  color: var(--cream);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.answer:hover { background: #77382a; }
+.answer.correct { background: #285a3d; border-color: #74c58e; }
+.answer.wrong { background: #792e2a; border-color: #e78b7c; }
+.answer:disabled { cursor: default; }
+
+.feedback {
+  margin-top: 10px;
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.controls {
+  position: absolute;
+  bottom: 22px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 15;
+}
+
+.nav-buttons { display: flex; gap: 10px; }
+
+.nav-btn {
+  border: 1px solid #e7ad6877;
+  background: #4a251e;
+  color: var(--cream);
+  border-radius: 30px;
+  padding: 10px 19px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.nav-btn:hover {
+  background: var(--red);
+  border-color: var(--gold);
+}
+
+.counter { color: var(--muted); font-size: 13px; }
+
+.small-note { font-size: 12px; color: #a98e78; }
+
+@media(max-width:700px) {
+  .slide { padding: 75px 7% 90px; }
+  .grid { grid-template-columns: 1fr; }
+  .timeline { grid-template-columns: repeat(2, 1fr); }
+  .person { grid-template-columns: 1fr; }
+  .person-icon { height: 120px; }
+  .topbar { font-size: 10px; }
+  .nav-btn { padding: 9px 13px; }
+}
+</style>
+</head>
+
+<body>
+<div class="presentation">
+  <div class="progress" id="progress"></div>
+
+  <div class="topbar">
+    <div class="brand">✦ DẤU ẤN LỊCH SỬ</div>
+    <div>ĐIỆN BIÊN PHỦ · 1954</div>
+  </div>
+
+  <main class="slides">
+
+    <!-- SLIDE 1 -->
+    <section class="slide hero active">
+      <div class="hero-content">
+        <div class="subtitle">Lịch sử Việt Nam</div>
+        <div class="hero-line"></div>
+        <h1>CHIẾN THẮNG<br><span class="highlight">ĐIỆN BIÊN PHỦ</span></h1>
+        <p style="font-size:20px;color:#f1ddc5">Lừng lẫy năm châu – Chấn động địa cầu</p>
+        <div style="margin-top:30px">
+          <span class="tag">13/3 – 7/5/1954</span>
+          <span class="tag">70 ngày đêm</span>
+          <span class="tag">Lịch sử dân tộc</span>
+        </div>
+        <p class="small-note" style="margin-top:45px">Một mốc son chói lọi trong lịch sử đấu tranh giành độc lập của Việt Nam</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <div class="eyebrow">01 · Người trình bày</div>
+      <h2>NHỮNG NGƯỜI THỰC HIỆN</h2>
+      <p>Nhóm chúng em xin gửi đến thầy cô và các bạn bài thuyết trình về một trong những chiến thắng vĩ đại nhất của lịch sử dân tộc Việt Nam.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>✦ Nhóm thực hiện</h3>
+          <p>Điền tên nhóm tại đây</p>
+        </div>
+        <div class="card">
+          <h3>✦ Thành viên</h3>
+          <p>Điền tên các thành viên tại đây</p>
+        </div>
+        <div class="card">
+          <h3>✦ Lớp</h3>
+          <p>Điền lớp của bạn tại đây</p>
+        </div>
+        <div class="card">
+          <h3>✦ Chủ đề</h3>
+          <p>Chiến thắng Điện Biên Phủ năm 1954</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <div class="eyebrow">02 · Nội dung</div>
+      <h2>HÀNH TRÌNH KHÁM PHÁ</h2>
+      <div class="grid">
+        <div class="card"><div class="number">01</div><h3>Bối cảnh lịch sử</h3><p>Tình hình Việt Nam và kế hoạch của thực dân Pháp.</p></div>
+        <div class="card"><div class="number">02</div><h3>Diễn biến chiến dịch</h3><p>Ba đợt tiến công và những dấu mốc quan trọng.</p></div>
+        <div class="card"><div class="number">03</div><h3>Vai trò lãnh đạo</h3><p>Đường lối chỉ đạo và Đại tướng Võ Nguyên Giáp.</p></div>
+        <div class="card"><div class="number">04</div><h3>Kết quả và ý nghĩa</h3><p>Giá trị lịch sử và tiếng vang quốc tế.</p></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <div class="eyebrow">03 · Bối cảnh</div>
+      <h2>TÌNH HÌNH TRƯỚC CHIẾN DỊCH</h2>
+      <p>Sau nhiều năm tiến hành chiến tranh xâm lược, thực dân Pháp ngày càng gặp khó khăn trên chiến trường Đông Dương. Để cứu vãn tình thế, Pháp đề ra kế hoạch Nava.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Phía Pháp</h3>
+          <p>Thực hiện kế hoạch Nava, xây dựng Điện Biên Phủ thành tập đoàn cứ điểm mạnh, nhằm thu hút và tiêu diệt chủ lực của quân đội Việt Nam.</p>
+        </div>
+        <div class="card">
+          <h3>Phía Việt Nam</h3>
+          <p>Quân và dân ta quyết tâm mở chiến dịch, tiêu diệt tập đoàn cứ điểm, tạo bước ngoặt quyết định cho cuộc kháng chiến.</p>
+        </div>
+      </div>
+      <div class="quote">Điện Biên Phủ được Pháp xây dựng thành một tập đoàn cứ điểm lớn, có hệ thống phòng ngự nhiều tầng.</div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <div class="eyebrow">04 · Điểm nóng chiến lược</div>
+      <h2>VÌ SAO ĐIỆN BIÊN PHỦ QUAN TRỌNG?</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="number">01</div>
+          <h3>Vị trí chiến lược</h3>
+          <p>Điện Biên Phủ nằm ở vùng Tây Bắc, có vị trí quan trọng trong hệ thống phòng thủ của Pháp ở Đông Dương.</p>
+        </div>
+        <div class="card">
+          <div class="number">02</div>
+          <h3>Tập đoàn cứ điểm</h3>
+          <p>Pháp tổ chức hệ thống cứ điểm liên hoàn, chia thành các phân khu và trung tâm đề kháng.</p>
+        </div>
+        <div class="card">
+          <div class="number">03</div>
+          <h3>Quyết tâm của ta</h3>
+          <p>Ta lựa chọn Điện Biên Phủ làm nơi quyết chiến chiến lược với quân Pháp.</p>
+        </div>
+        <div class="card">
+          <div class="number">04</div>
+          <h3>Ý nghĩa quốc tế</h3>
+          <p>Kết quả chiến dịch có ảnh hưởng lớn đến Hội nghị Genève về Đông Dương.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide">
+      <div class="eyebrow">05 · Quyết định lịch sử</div>
+      <h2>THAY ĐỔI PHƯƠNG CHÂM TÁC CHIẾN</h2>
+      <p>Trước những thay đổi của tình hình thực tế, Đại tướng Võ Nguyên Giáp đã đưa ra quyết định quan trọng về cách đánh.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Phương châm ban đầu</h3>
+          <p>“Đánh nhanh, giải quyết nhanh” – dự kiến tiến công trong thời gian ngắn.</p>
+        </div>
+        <div class="card">
+          <h3>Phương châm được lựa chọn</h3>
+          <p>“Đánh chắc, tiến chắc” – chuẩn bị kỹ lưỡng hơn, bảo đảm chắc thắng.</p>
+        </div>
+      </div>
+      <div class="quote">Quyết định thay đổi phương châm thể hiện sự thận trọng, bản lĩnh và tinh thần đặt thắng lợi của chiến dịch lên hàng đầu.</div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide">
+      <div class="eyebrow">06 · Timeline tương tác</div>
+      <h2>70 NGÀY ĐÊM LỊCH SỬ</h2>
+      <p>Hãy nhấn vào từng mốc thời gian để khám phá diễn biến của chiến dịch.</p>
+      <div class="timeline">
+        <button class="time-btn selected" onclick="showTime(0)">13–17/3<br>Đợt 1</button>
+        <button class="time-btn" onclick="showTime(1)">18–29/3<br>Củng cố</button>
+        <button class="time-btn" onclick="showTime(2)">30/3–26/4<br>Đợt 2</button>
+        <button class="time-btn" onclick="showTime(3)">1–7/5<br>Đợt 3</button>
+      </div>
+      <div class="timeline-content" id="timeContent">
+        <h3>Đợt tiến công thứ nhất</h3>
+        <p>Quân ta tiến công các cứ điểm Him Lam, Độc Lập và Bản Kéo. Đến ngày 17/3, phân khu Bắc của tập đoàn cứ điểm cơ bản bị tiêu diệt.</p>
+      </div>
+      <p class="small-note">Nhấn vào các nút phía trên để xem từng giai đoạn.</p>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide">
+      <div class="eyebrow">07 · Hậu phương</div>
+      <h2>SỨC MẠNH TỪ HẬU PHƯƠNG</h2>
+      <p>Chiến thắng Điện Biên Phủ không chỉ là chiến thắng của quân đội mà còn là chiến thắng của sức mạnh đoàn kết toàn dân tộc.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>🚲 Vận chuyển</h3>
+          <p>Hàng vạn dân công hỏa tuyến và các lực lượng vận tải đã góp phần đưa lương thực, vũ khí lên chiến trường.</p>
+        </div>
+        <div class="card">
+          <h3>🌾 Lương thực</h3>
+          <p>Nhân dân các địa phương đóng góp lương thực, thực phẩm và nhiều vật dụng thiết yếu.</p>
+        </div>
+        <div class="card">
+          <h3>🤝 Đoàn kết</h3>
+          <p>Quân và dân cùng chung sức, tạo nên nguồn sức mạnh to lớn cho chiến dịch.</p>
+        </div>
+        <div class="card">
+          <h3>❤️ Quyết tâm</h3>
+          <p>Tinh thần yêu nước và ý chí độc lập là động lực để vượt qua khó khăn.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide">
+      <div class="eyebrow">08 · Người chỉ huy chiến dịch</div>
+      <h2>ĐẠI TƯỚNG VÕ NGUYÊN GIÁP</h2>
+      <div class="person">
+        <div class="person-icon">★</div>
+        <div>
+          <h3>Đại tướng Võ Nguyên Giáp</h3>
+          <p>Là Tổng Tư lệnh Quân đội nhân dân Việt Nam, Bí thư Đảng ủy kiêm Chỉ huy trưởng chiến dịch Điện Biên Phủ.</p>
+          <p>Ông có vai trò quan trọng trong việc chỉ đạo chiến dịch, đặc biệt là quyết định chuyển phương châm từ “đánh nhanh, giải quyết nhanh” sang “đánh chắc, tiến chắc”.</p>
+        </div>
+      </div>
+      <div class="quote">Một quyết định đúng đắn trong thời điểm quan trọng có thể tạo nên bước ngoặt của lịch sử.</div>
+      <p class="small-note">Có thể thay biểu tượng bằng ảnh chân dung Đại tướng có nguồn tư liệu đáng tin cậy.</p>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide">
+      <div class="eyebrow">09 · Kết quả</div>
+      <h2>CHIẾN THẮNG 7/5/1954</h2>
+      <p>Sau 56 ngày đêm chiến đấu, quân và dân Việt Nam giành thắng lợi hoàn toàn tại Điện Biên Phủ.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="number">7/5</div>
+          <h3>Ngày chiến thắng</h3>
+          <p>Quân ta tiến công sở chỉ huy tập đoàn cứ điểm, tướng De Castries cùng bộ chỉ huy bị bắt.</p>
+        </div>
+        <div class="card">
+          <div class="number">56</div>
+          <h3>Ngày đêm chiến đấu</h3>
+          <p>Chiến dịch diễn ra từ ngày 13/3 đến ngày 7/5/1954.</p>
+        </div>
+        <div class="card">
+          <div class="number">3</div>
+          <h3>Đợt tiến công</h3>
+          <p>Chiến dịch được tổ chức thành ba đợt tiến công lớn.</p>
+        </div>
+        <div class="card">
+          <div class="number">1954</div>
+          <h3>Bước ngoặt lịch sử</h3>
+          <p>Thắng lợi góp phần quyết định buộc Pháp phải ký Hiệp định Genève.</p>
+        </div>
+      </div>
+      <p class="small-note">Lưu ý: Chiến dịch kéo dài 56 ngày đêm, từ 13/3 đến 7/5/1954.</p>
+    </section>
+
+    <!-- SLIDE 11 -->
+    <section class="slide">
+      <div class="eyebrow">10 · Ý nghĩa lịch sử</div>
+      <h2>Ý NGHĨA CỦA CHIẾN THẮNG</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Đối với Việt Nam</h3>
+          <p>Đập tan kế hoạch Nava, giáng đòn quyết định vào ý chí xâm lược của thực dân Pháp, tạo điều kiện thuận lợi cho việc ký kết Hiệp định Genève.</p>
+        </div>
+        <div class="card">
+          <h3>Đối với thế giới</h3>
+          <p>Cổ vũ mạnh mẽ phong trào đấu tranh giải phóng dân tộc ở các nước thuộc địa và phụ thuộc.</p>
+        </div>
+        <div class="card">
+          <h3>Về quân sự</h3>
+          <p>Khẳng định sức mạnh của chiến tranh nhân dân, nghệ thuật quân sự và khả năng tổ chức chiến dịch quy mô lớn.</p>
+        </div>
+        <div class="card">
+          <h3>Về tinh thần</h3>
+          <p>Khẳng định ý chí độc lập, tự chủ và sức mạnh đoàn kết của dân tộc Việt Nam.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 -->
+    <section class="slide">
+      <div class="eyebrow">11 · Tiếng vang quốc tế</div>
+      <h2>BÁO CHÍ THẾ GIỚI NÓI GÌ?</h2>
+      <p>Chiến thắng Điện Biên Phủ tạo tiếng vang lớn trong dư luận quốc tế. Nhiều cơ quan báo chí nước ngoài đã đưa tin, bình luận và nhìn nhận đây là một bước ngoặt của cuộc chiến tranh Đông Dương.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Le Monde – Pháp</h3>
+          <p>Báo chí Pháp theo dõi sát diễn biến và tác động của thất bại Điện Biên Phủ đối với nước Pháp.</p>
+          <a style="color:var(--gold)" href="https://www.lemonde.fr/archives-du-monde/08-05-1954/3/" target="_blank" rel="noopener">Xem kho lưu trữ Le Monde ↗</a>
+        </div>
+        <div class="card">
+          <h3>Le Figaro – Pháp</h3>
+          <p>Tư liệu báo chí Pháp tháng 5/1954 phản ánh những tranh luận và phản ứng sau thất bại tại Điện Biên Phủ.</p>
+          <a style="color:var(--gold)" href="https://www.cvce.eu/content/publication/2003/3/4/20b1ca32-9f89-4760-9407-20c1ac9ec78c/publishable_en.pdf" target="_blank" rel="noopener">Xem tư liệu CVCE ↗</a>
+        </div>
+        <div class="card">
+          <h3>Tư liệu ngoại giao Mỹ</h3>
+          <p>Tài liệu ngoại giao Mỹ ghi nhận tình hình và các đánh giá về chiến trường Đông Dương trong năm 1954.</p>
+          <a style="color:var(--gold)" href="https://history.state.gov/historicaldocuments/frus1952-54v13p1/d635" target="_blank" rel="noopener">Đọc tài liệu FRUS ↗</a>
+        </div>
+        <div class="card">
+          <h3>VietnamPlus</h3>
+          <p>Bài viết nhìn lại cách truyền thông quốc tế đánh giá chiến thắng Điện Biên Phủ.</p>
+          <a style="color:var(--gold)" href="https://en.vietnamplus.vn/global-media-hails-dien-bien-phu-victory-post60078.vnp" target="_blank" rel="noopener">Đọc bài viết ↗</a>
+        </div>
+      </div>
+      <p class="small-note">Lưu ý: Các đường dẫn gồm tư liệu lưu trữ và bài viết nhìn lại; không phải tất cả đều là bài báo xuất bản đúng ngày 7/5/1954.</p>
+    </section>
+
+    <!-- SLIDE 13 -->
+    <section class="slide">
+      <div class="eyebrow">12 · Tư liệu trực quan</div>
+      <h2>NHÌN LẠI ĐIỆN BIÊN PHỦ</h2>
+      <div class="video-box">
+        <div style="font-size:55px">▶</div>
+        <h3>Video tư liệu lịch sử</h3>
+        <p>Nhấn vào đường dẫn bên dưới để tìm video tư liệu về chiến dịch Điện Biên Phủ.</p>
+        <a href="https://www.youtube.com/results?search_query=t%C6%B0+li%E1%BB%87u+chi%E1%BA%BFn+th%E1%BA%AFng+%C4%90i%E1%BB%87n+Bi%C3%AAn+Ph%E1%BB%A7+1954" target="_blank" rel="noopener">Mở video trên YouTube ↗</a>
+      </div>
+      <p class="small-note">Nên chọn video từ các kênh tư liệu lịch sử, cơ quan báo chí hoặc đài truyền hình chính thống.</p>
+    </section>
+
+    <!-- SLIDE 14 -->
+    <section class="slide">
+      <div class="eyebrow">13 · Giá trị hôm nay</div>
+      <h2>BÀI HỌC TỪ LỊCH SỬ</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>✦ Đoàn kết</h3>
+          <p>Sức mạnh của một dân tộc được tạo nên từ sự đồng lòng của toàn thể nhân dân.</p>
+        </div>
+        <div class="card">
+          <h3>✦ Sáng tạo</h3>
+          <p>Biết phân tích tình hình và lựa chọn phương pháp phù hợp là yếu tố quan trọng để đạt mục tiêu.</p>
+        </div>
+        <div class="card">
+          <h3>✦ Kiên trì</h3>
+          <p>Thành công đòi hỏi ý chí, sự chuẩn bị và quyết tâm vượt qua khó khăn.</p>
+        </div>
+        <div class="card">
+          <h3>✦ Trách nhiệm</h3>
+          <p>Thế hệ trẻ cần trân trọng lịch sử, biết ơn những người đã hy sinh vì độc lập dân tộc.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15 -->
+    <section class="slide">
+      <div class="eyebrow">14 · Kiểm tra kiến thức</div>
+      <h2>THỬ THÁCH LỊCH SỬ</h2>
+      <p>Chọn đáp án đúng cho từng câu hỏi. Hệ thống sẽ tự động tính điểm của bạn!</p>
+      <div id="quizArea"></div>
+      <h3 id="score" style="margin-top:20px"></h3>
+      <button class="nav-btn" onclick="resetQuiz()">↻ Làm lại bài kiểm tra</button>
+    </section>
+
+    <!-- SLIDE 16 -->
+    <section class="slide hero">
+      <div class="hero-content">
+        <div class="eyebrow">Kết thúc hành trình</div>
+        <h1>MỘT DẤU SON<br><span class="highlight">KHÔNG THỂ PHẤI MỜ</span></h1>
+        <div class="hero-line"></div>
+        <p style="font-size:20px">Chiến thắng Điện Biên Phủ mãi là biểu tượng của lòng yêu nước, ý chí độc lập và sức mạnh đoàn kết dân tộc Việt Nam.</p>
+        <div class="quote">“Lừng lẫy năm châu, chấn động địa cầu.”</div>
+        <h2 style="color:var(--gold)">CẢM ƠN THẦY CÔ VÀ CÁC BẠN!</h2>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="controls">
+    <div class="counter" id="counter">01 / 16</div>
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="prevSlide()">← Trước</button>
+      <button class="nav-btn" onclick="nextSlide()">Tiếp theo →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+
+function updateSlide() {
+  slides.forEach((slide, index) => {
+    slide.classList.toggle('active', index === current);
+  });
+  document.getElementById('counter').textContent =
+    String(current + 1).padStart(2, '0') + ' / ' + slides.length;
+  document.getElementById('progress').style.width =
+    ((current + 1) / slides.length * 100) + '%';
+}
+
+function nextSlide() {
+  if (current < slides.length - 1) {
+    current++;
+    updateSlide();
+  }
+}
+
+function prevSlide() {
+  if (current > 0) {
+    current--;
+    updateSlide();
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+  if (e.key === 'ArrowLeft') prevSlide();
+});
+
+const timeData = [
+  {
+    title: 'Đợt tiến công thứ nhất · 13–17/3/1954',
+    text: 'Quân ta tiến công các cứ điểm Him Lam, Độc Lập và Bản Kéo. Đến ngày 17/3, phân khu Bắc của tập đoàn cứ điểm cơ bản bị tiêu diệt.'
+  },
+  {
+    title: 'Giai đoạn củng cố · 18–29/3/1954',
+    text: 'Ta củng cố trận địa, chuẩn bị lực lượng và tổ chức hệ thống chiến hào, sẵn sàng cho đợt tiến công tiếp theo.'
+  },
+  {
+    title: 'Đợt tiến công thứ hai · 30/3–26/4/1954',
+    text: 'Quân ta tiến công các cứ điểm phía đông phân khu trung tâm, giành quyền kiểm soát nhiều vị trí quan trọng và thu hẹp phạm vi chiếm đóng của địch.'
+  },
+  {
+    title: 'Đợt tiến công thứ ba · 1–7/5/1954',
+    text: 'Quân ta tổng công kích vào khu trung tâm. Chiều 7/5/1954, chiến dịch toàn thắng, sở chỉ huy tập đoàn cứ điểm bị bắt.'
+  }
+];
+
+function showTime(index) {
+  document.querySelectorAll('.time-btn').forEach((button, i) => {
+    button.classList.toggle('selected', i === index);
+  });
+
+  document.getElementById('timeContent').innerHTML =
+    '<h3>' + timeData[index].title + '</h3><p>' +
+    timeData[index].text + '</p>';
+}
+
+const questions = [
+  {
+    q: 'Chiến dịch Điện Biên Phủ diễn ra vào năm nào?',
+    a: ['1945', '1950', '1954', '1975'],
+    correct: 2,
+    explain: 'Chiến dịch diễn ra từ ngày 13/3 đến ngày 7/5/1954.'
+  },
+  {
+    q: 'Ai là Chỉ huy trưởng chiến dịch Điện Biên Phủ?',
+    a: ['Trường Chinh', 'Võ Nguyên Giáp', 'Phạm Văn Đồng', 'Hồ Chí Minh'],
+    correct: 1,
+    explain: 'Đại tướng Võ Nguyên Giáp là Chỉ huy trưởng chiến dịch.'
+  },
+  {
+    q: 'Chiến dịch Điện Biên Phủ kết thúc vào ngày nào?',
+    a: ['30/4/1954', '1/5/1954', '7/5/1954', '19/5/1954'],
+    correct: 2,
+    explain: 'Ngày 7/5/1954, chiến dịch Điện Biên Phủ toàn thắng.'
+  },
+  {
+    q: 'Phương châm tác chiến cuối cùng được lựa chọn là gì?',
+    a: ['Đánh nhanh, giải quyết nhanh', 'Đánh chắc, tiến chắc', 'Phòng ngự lâu dài', 'Rút lui chiến lược'],
+    correct: 1,
+    explain: 'Ta chuyển sang phương châm đánh chắc, tiến chắc.'
+  },
+  {
+    q: 'Chiến thắng Điện Biên Phủ góp phần trực tiếp dẫn đến sự kiện nào?',
+    a: ['Hiệp định Paris 1973', 'Hiệp định Genève 1954', 'Cách mạng tháng Tám', 'Đại thắng mùa Xuân 1975'],
+    correct: 1,
+    explain: 'Chiến thắng tạo điều kiện quyết định cho việc ký Hiệp định Genève về Đông Dương.'
+  }
+];
+
+let score = 0;
+let answered = 0;
+
+function renderQuiz() {
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+
+  questions.forEach((question, index) => {
+    const box = document.createElement('div');
+    box.className = 'quiz-question';
+
+    const title = document.createElement('strong');
+    title.textContent = (index + 1) + '. ' + question.q;
+    box.appendChild(title);
+
+    question.a.forEach((answer, answerIndex) => {
+      const button = document.createElement('button');
+      button.className = 'answer';
+      button.textContent = String.fromCharCode(65 + answerIndex) + '. ' + answer;
+
+      button.addEventListener('click', function() {
+        if (box.dataset.answered === 'true') return;
+        box.dataset.answered = 'true';
+        answered++;
+
+        const buttons = box.querySelectorAll('.answer');
+        buttons.forEach((b, i) => {
+          b.disabled = true;
+          if (i === question.correct) b.classList.add('correct');
+        });
+
+        const feedback = document.createElement('div');
+        feedback.className = 'feedback';
+
+        if (answerIndex === question.correct) {
+          score++;
+          feedback.textContent = '✓ Chính xác! ' + question.explain;
+        } else {
+          button.classList.add('wrong');
+          feedback.textContent = '✗ Chưa chính xác. ' + question.explain;
+        }
+
+        box.appendChild(feedback);
+        document.getElementById('score').textContent =
+          'Bạn đã trả lời ' + answered + '/' + questions.length +
+          ' câu · Điểm: ' + score + '/' + questions.length;
+      });
+
+      box.appendChild(button);
+    });
+
+    area.appendChild(box);
+  });
+}
+
+function resetQuiz() {
+  score = 0;
+  answered = 0;
+  document.getElementById('score').textContent = '';
+  renderQuiz();
+}
+
+renderQuiz();
+updateSlide();
+</script>
+</body>
+</html>
